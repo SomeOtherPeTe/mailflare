@@ -141,12 +141,17 @@ export function RichTextEditor({
 		document.execCommand("insertText", false, text);
 	}
 
-	function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
-		if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
-			event.preventDefault();
-			openLink();
-		}
-	}
+  function onKeyDown(event: KeyboardEvent<HTMLDivElement>) {
+    if ((event.metaKey || event.ctrlKey) && event.key === "Enter") {
+      event.preventDefault();
+      event.currentTarget.closest("form")?.requestSubmit();
+      return;
+    }
+    if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === "k") {
+      event.preventDefault();
+      openLink();
+    }
+  }
 
 	const formatButtons = (
 		<>
@@ -209,16 +214,6 @@ export function RichTextEditor({
 					suppressContentEditableWarning
 					data-placeholder={placeholder}
 					onInput={emit}
-          			onKeyDown={(e) => {
-            			if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
-              			e.preventDefault();
-              			const form = e.currentTarget.closest("form, [role='dialog']") || document;
-              			const sendBtn = Array.from(form.querySelectorAll("button")).find(
-                			(btn) => btn.textContent?.trim().startsWith("Send") && !btn.disabled
-              			);
-              			sendBtn?.click();
-            			}
-          			}}
 					onBlur={emit}
 					onPaste={onPaste}
 					onKeyDown={onKeyDown}

@@ -209,6 +209,16 @@ export function RichTextEditor({
 					suppressContentEditableWarning
 					data-placeholder={placeholder}
 					onInput={emit}
+          			onKeyDown={(e) => {
+            			if ((e.ctrlKey || e.metaKey) && e.key === "Enter") {
+              			e.preventDefault();
+              			const form = e.currentTarget.closest("form, [role='dialog']") || document;
+              			const sendBtn = Array.from(form.querySelectorAll("button")).find(
+                			(btn) => btn.textContent?.trim().startsWith("Send") && !btn.disabled
+              			);
+              			sendBtn?.click();
+            			}
+          			}}
 					onBlur={emit}
 					onPaste={onPaste}
 					onKeyDown={onKeyDown}

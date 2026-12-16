@@ -67,14 +67,20 @@ export function isPublicIpv4(value: string): boolean {
  * receiving server writes that header, so a sender cannot forge it; at worst a missing one means no lookup.
  */
 export function extractSenderIp(headers?: Record<string, string>): string | null {
+	const auth = findHeader(headers, "authentication-results");
+	if (auth) {
+		const cfMatch = auth.match(/mx\.cloudflare\.net[\s\S]*?smtp\.remote-ip=(\d{1,3}(?:\.\d{1,3}){3})/i);
+		if (cfMatch && isPublicIpv4(cfMatch[1])) return cfMatch[1];
+	}
 	const received = findHeader(headers, "received");
 	if (!received) return null;
 	const first = received.split(/;\s*(?:mon|tue|wed|thu|fri|sat|sun),/i)[0];
-	for (const match of first.matchAll(/\[(?:IPv6:)?(\d{1,3}(?:\.\d{1,3}){3})\]/gi)) {
+	for (const match of first.matchAll(/[\[(](?:IPv6:)?(\d{1,3}(?:\.\d{1,3}){3})[\])]/gi)) {
 		if (isPublicIpv4(match[1])) return match[1];
 	}
 	return null;
 }
+
 
 const HOMOGLYPHS: [RegExp, string][] = [
 	[/rn/g, "m"],

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { Lock, Mail, Server, ShieldCheck } from "@/components/icons";
+import { Inbox, Mail, ShieldCheck } from "@/components/icons";
 import { getServerTranslator } from "@/lib/i18n/server";
 import { getCurrentUser } from "@/lib/auth/cookies";
 import { getEnv } from "@/lib/cloudflare";
@@ -112,7 +112,7 @@ export default async function HomePage() {
 
                   <div className="flex items-start gap-3.5">
                     <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8]">
-                      <Lock className="h-5 w-5" />
+                      <Inbox className="h-5 w-5" />
                     </div>
                     <div>
                       <p className="text-sm font-semibold text-neutral-900">Private File &amp; Drive Sharing</p>

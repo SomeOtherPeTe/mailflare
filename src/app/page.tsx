@@ -45,7 +45,7 @@ export default async function HomePage() {
 
   return (
     <HomeAuthProvider initialUser={initialUser}>
-      <div className="safe-area min-h-dvh bg-[#f6f8fc] text-neutral-900">
+      <div className="safe-area min-h-dvh bg-[#f6f8fc] text-neutral-900 dark:bg-neutral-950 dark:text-neutral-100">
         <header className="mx-auto flex h-16 w-full max-w-7xl items-center justify-between px-4 sm:px-6 lg:px-8">
           <Link
             href="/"
@@ -59,7 +59,7 @@ export default async function HomePage() {
               alt={branding.appName}
               className="rounded-lg"
             />
-            <span className="text-base font-semibold tracking-tight text-[#0F294A]">
+            <span className="text-base font-semibold tracking-tight text-[#0F294A] dark:text-white">
               {branding.appName}
             </span>
           </Link>
@@ -75,61 +75,71 @@ export default async function HomePage() {
         <main>
           <section className="mx-auto grid max-w-7xl grid-cols-1 gap-10 px-4 pb-16 pt-10 sm:px-6 md:pt-20 lg:grid-cols-[1.05fr_0.95fr] lg:px-8">
             <div className="flex max-w-2xl flex-col justify-center">
-              <div className="mb-6 flex w-fit items-center gap-2 rounded-full bg-blue-50 px-3.5 py-1.5 text-sm font-medium text-[#0F294A]">
-                <ShieldCheck className="h-4 w-4 text-[#1D70B8]" />
+              <div className="mb-6 flex w-fit items-center gap-2 rounded-full bg-blue-50 px-3.5 py-1.5 text-sm font-medium text-[#0F294A] dark:bg-blue-950/70 dark:text-blue-200">
+                <ShieldCheck className="h-4 w-4 text-[#1D70B8] dark:text-blue-400" />
                 Unitek Consulting Inc. • Managed Cloud Email
               </div>
-              <h1 className="max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-950 sm:text-5xl lg:text-6xl">
+              <h1 className="max-w-[14ch] text-4xl font-semibold leading-[1.05] tracking-tight text-neutral-950 dark:text-white sm:text-5xl lg:text-6xl">
                 Secure webmail &amp; client file portal.
               </h1>
-              <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600">
+              <p className="mt-6 max-w-xl text-lg leading-8 text-neutral-600 dark:text-neutral-300">
                 Sign in to access your Unitek mailbox, calendar, and encrypted file transfers from anywhere.
               </p>
               <HomeHeroActions />
             </div>
 
             <div className="flex flex-col justify-center">
-              <div className="rounded-[2rem] border border-neutral-200/80 bg-white p-8 shadow-[0_24px_70px_-45px_rgba(15,41,74,0.45)]">
-                <h2 className="text-lg font-semibold text-[#0F294A]">
+              <div className="rounded-[2rem] border border-neutral-200/80 bg-white p-8 shadow-[0_24px_70px_-45px_rgba(15,41,74,0.45)] dark:border-neutral-800 dark:bg-neutral-900 dark:shadow-none">
+                <h2 className="text-lg font-semibold text-[#0F294A] dark:text-white">
                   Portal Security &amp; Infrastructure
                 </h2>
-                <p className="mt-1 text-sm text-neutral-500">
+                <p className="mt-1 text-sm text-neutral-500 dark:text-neutral-400">
                   Hosted on dedicated Cloudflare edge infrastructure for Unitek Consulting Inc.
                 </p>
 
                 <div className="mt-6 space-y-5">
                   <div className="flex items-start gap-3.5">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8]">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8] dark:bg-blue-950/70 dark:text-blue-400">
                       <ShieldCheck className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-neutral-900">Authenticated Mail Routing</p>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                        Authenticated Mail Routing
+                      </p>
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400">
                         Protected with SPF, DKIM, DMARC enforcement, and real-time threat filtering.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8]">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8] dark:bg-blue-950/70 dark:text-blue-400">
                       <Inbox className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-neutral-900">Private File &amp; Drive Sharing</p>
-                      <p className="text-sm text-neutral-600">
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                        Private File &amp; Drive Sharing
+                      </p>
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400">
                         Direct, ad-free file delivery for project deliverables and support documentation.
                       </p>
                     </div>
                   </div>
 
                   <div className="flex items-start gap-3.5">
-                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8]">
+                    <div className="mt-0.5 flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-blue-50 text-[#1D70B8] dark:bg-blue-950/70 dark:text-blue-400">
                       <Mail className="h-5 w-5" />
                     </div>
                     <div>
-                      <p className="text-sm font-semibold text-neutral-900">Need an Account or Support?</p>
-                      <p className="text-sm text-neutral-600">
-                        Contact your Unitek administrator or email <span className="font-medium text-neutral-900">support@unitek.ca</span>.
+                      <p className="text-sm font-semibold text-neutral-900 dark:text-neutral-100">
+                        Need an Account or Support?
+                      </p>
+                      <p className="text-sm text-neutral-600 dark:text-neutral-400">
+                        Contact your Unitek administrator or email{" "}
+                        <span className="font-medium text-neutral-900 dark:text-neutral-200">
+                          support@unitek.ca
+                        </span>
+                        .
                       </p>
                     </div>
                   </div>

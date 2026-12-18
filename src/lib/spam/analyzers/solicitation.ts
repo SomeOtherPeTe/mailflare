@@ -14,6 +14,17 @@ const PITCH_PATTERNS: RegExp[] = [
 	/\bguaranteed (?:rankings?|traffic|results|visitors)\b/i,
 ];
 
+/** Consumer affiliate / promo spam phrases (matches subject + visible text). */
+const CONSUMER_PROMO_PATTERNS: RegExp[] = [
+	/\b(?:claim your|you(?:'ve| have) been selected|congratulations[!,.]|winner|unclaimed)\b/i,
+	/\b(?:limited[- ]time offer|act now|expires tonight|last chance|order today)\b/i,
+	/\b(?:risk[- ]free trial|free bottle|free sample|money[- ]back guarantee)\b/i,
+	/\b(?:sleep (?:better|patches?)|weight loss|keto|blood sugar|tinnitus|joint pain|hair loss)\b/i,
+	/\b(?:home warranty|auto warranty|solar (?:rebate|incentive|panels?)|gutter guard|roof replacement|mold (?:could be )?hiding)\b/i,
+	/\b(?:gift card|cash reward|stimulus|crypto giveaway|bitcoin profit)\b/i,
+	/\b(?:click here to (?:claim|get|redeem|learn more)|unsubscribe here)\b/i,
+];
+
 /** Bare domains the recipient could be addressed at, from To and Cc. */
 function recipientDomains(message: ParsedEmail): string[] {
 	const result = new Set<string>();
@@ -32,14 +43,34 @@ function mentions(text: string, domain: string): boolean {
 }
 
 /**
- * Cold outreach selling search or traffic services for the recipient's own site. Deliberately narrow: it only
- * fires for a first-contact sender, a message that is not a reply and carries no List-Unsubscribe header,
- * names the recipient's registrable domain, and matches two different pitch patterns.
+ * Cold outreach selling search or traffic services for the recipient's own site, plus first-contact
+ * consumer affiliate/promo blasts. Deliberately guarded: only fires for first-contact senders on
+ * non-reply threads without List-Unsubscribe.
  */
 export function analyzeSolicitation(message: ParsedEmail, prepared: PreparedSpamContent, options: { firstContact: boolean; hasUnsubscribe: boolean }): SpamSignal[] {
 	if (!options.firstContact || options.hasUnsubscribe || message.inReplyTo || message.references.length > 0) return [];
+	const signals: SpamSignal[] = [];
 	const text = prepared.visibleText;
-	if (!recipientDomains(message).some((domain) => mentions(text, domain))) return [];
-	if (PITCH_PATTERNS.filter((pattern) => pattern.test(text)).length < 2) return [];
-	return [{ id: "unsolicited_solicitation", score: SPAM_WEIGHTS.content.coldSolicitation, reason: "First-time sender is pitching search or traffic services for your own website" }];
+	const subjectAndBody = `${message.subject ?? ""}\n${text}`;
+
+	// 1. Existing B2B SEO / traffic cold outreach check
+	if (recipientDomains(message).some((domain) => mentions(text, domain)) && PITCH_PATTERNS.filter((pattern) => pattern.test(text)).length >= 2) {
+		signals.push({ id: "unsolicited_solicitation", score: SPAM_WEIGHTS.content.coldSolicitation, reason: "First-time sender is pitching search or traffic services for your own website" });
+	}
+
+	// 2. Consumer affiliate / promo spam check (requires 2+ promo patterns, or 1 pattern + mismatched To/Cc)
+	const promoHits = CONSUMER_PROMO_PATTERNS.filter((pattern) => pattern.test(subjectAndBody)).length;
+	const hasMismatchTo = !recipientDomains(message).some((domain) =>
+		`${message.envelopeTo ?? ""}`.toLowerCase().includes(domain)
+	);
+
+	if (promoHits >= 2 || (promoHits >= 1 && hasMismatchTo)) {
+		signals.push({
+			id: "consumer_promo_blast",
+			score: SPAM_WEIGHTS.content.coldSolicitation,
+			reason: "First-time sender sent an unsolicited consumer promotion or affiliate advertisement",
+		});
+	}
+
+	return signals;
 }
